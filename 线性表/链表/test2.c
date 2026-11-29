@@ -114,6 +114,20 @@ void listNode(Node* L)
     printf("\n");
 }
 
+//ÊÍ·ÅÁ´±í
+void freelist(Node* L)
+{
+    Node* p = L->next;
+    Node* q;
+    while(p != NULL)
+    {
+        q = p->next;
+        free(p);
+        p = q;
+    }
+    L->next = NULL;
+}
+
 int main(int argc, char const *argv[])
 {
     Node *list = initList();
@@ -134,6 +148,8 @@ int main(int argc, char const *argv[])
 
     deleteNode(list, 2);
     listNode(list);
+
+    freelist(list);
 
     return 0;
 }
