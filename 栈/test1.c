@@ -39,7 +39,7 @@ int push(Stack *s, ElemType e)
     }
 
     s->top++;
-    
+    s->data[s->top] = e;
 
     return 1;
 }
